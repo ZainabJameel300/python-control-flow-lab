@@ -163,3 +163,45 @@ def determine_season():
 
 
 determine_season()
+
+# Exercise 6: Number Guessing Game
+#
+# Write a Python function named `guess_number` that allows a user to guess a predetermined number within a range.
+#
+# Requirements:
+# - Set a fixed number as the target for guessing (e.g., 42).
+# - Prompt the user to guess a number within a range (e.g., 1 to 100).
+# - Allow the user to guess up to five times.
+# - After each guess, use conditional statements with AND, OR, and NOT to give the user hints like:
+#   - "Guess is too low" or "Guess is too high."
+#   - "Last chance!" when they are on their fifth guess.
+# - Print "Congratulations, you guessed correctly!" if they guess the number.
+# - Print "Sorry, you failed to guess the number in five attempts." if they do not succeed.
+#
+# Hints:
+# - Use a for loop with a range to limit guesses to five.
+# - Use logical AND, OR, and NOT to check conditions and provide appropriate feedback.
+
+def guess_number():
+    num = 42
+    user_num = int(input('Please enter a number from 1 to 100'))
+    if not user_num in range(1,101) :
+        print('Number is not in the range')
+        user_num = int(input('Please enter a number from 1 to 100'))
+
+    for i in range(1,6) : 
+     if user_num > num:
+        print('Guess is too high')
+        user_num = int(input('Please Enter again ...'))
+     elif user_num < num:
+        print('Guess is too low')
+        user_num = int(input('Please Enter again ...'))
+     elif i == 5 :
+         print('you are on your last chance')
+     elif (num == user_num):
+         print('Conguratltions you guessed correctly!')
+     else:
+         print('Poor Luck :(, please do try again')  
+
+# Call the function
+guess_number()
