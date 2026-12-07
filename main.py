@@ -200,7 +200,7 @@ def guess_number():
          print('you are on your last chance')
      elif (num == user_num):
          print('Conguratltions you guessed correctly!')
-     else:
+     elif (num != user_num):
          print('Poor Luck :(, please do try again')  
 
 # Call the function
